@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Illustration - AI人脸插画生成器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-purple-50 to-blue-50 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">🎨 Face Illustration</h1>
+            <p class="text-gray-600">将你的照片转换成精美插画</p>
+        </header>
+
+        <div class="bg-white rounded-2xl shadow-xl p-8">
+            <!-- 上传区域 -->
+            <div id="uploadArea" class="border-2 border-dashed border-gray-300 rounded-xl p-12 text-center hover:border-purple-400 transition cursor-pointer">
+                <input type="file" id="fileInput" accept="image/*" class="hidden">
+                <div id="uploadPrompt">
+                    <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                        <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <p class="mt-4 text-lg text-gray-600">点击上传或拖拽照片</p>
+                    <p class="text-sm text-gray-400 mt-2">支持 JPG, PNG 格式</p>
+                </div>
+                <img id="preview" class="hidden max-w-full max-h-64 mx-auto rounded-lg">
+            </div>
+
+            <!-- 风格选择 -->
+            <div id="styleSection" class="hidden mt-8">
+                <h3 class="text-lg font-semibold mb-4">选择插画风格</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <button class="style-btn px-4 py-3 border-2 rounded-lg hover:border-purple-500 transition" data-style="anime">
+                        🎭 动漫风格
+                    </button>
+                    <button class="style-btn px-4 py-3 border-2 rounded-lg hover:border-purple-500 transition" data-style="cartoon">
+                        🎨 卡通风格
+                    </button>
+                    <button class="style-btn px-4 py-3 border-2 rounded-lg hover:border-purple-500 transition" data-style="sketch">
+                        ✏️ 素描风格
+                    </button>
+                    <button class="style-btn px-4 py-3 border-2 rounded-lg hover:border-purple-500 transition" data-style="watercolor">
+                        🖌️ 水彩风格
+                    </button>
+                </div>
+            </div>
+
+            <!-- 生成按钮 -->
+            <button id="generateBtn" class="hidden w-full mt-8 bg-purple-600 text-white py-4 rounded-xl font-semibold hover:bg-purple-700 transition disabled:bg-gray-400">
+                生成插画
+            </button>
+
+            <!-- 加载状态 -->
+            <div id="loading" class="hidden mt-8 text-center">
+                <div class="inline-block animate-spin rounded-full h-12 w-12 border-4 border-purple-200 border-t-purple-600"></div>
+                <p class="mt-4 text-gray-600">AI正在生成插画，请稍候...</p>
+            </div>
+
+            <!-- 结果展示 -->
+            <div id="result" class="hidden mt-8">
+                <h3 class="text-lg font-semibold mb-4">生成结果</h3>
+                <img id="resultImage" class="w-full rounded-xl shadow-lg">
+                <button id="downloadBtn" class="w-full mt-4 bg-green-600 text-white py-3 rounded-xl font-semibold hover:bg-green-700 transition">
+                    下载插画
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
